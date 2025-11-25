@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONGRATULATIONS! You Are Our Lucky Winner!</title>
+    <style>
+        /* ফন্ট ও বেসিক স্টাইল */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            text-align: center;
+        }
+
+        /* কন্টেইনার */
+        .container {
+            width: 90%;
+            max-width: 500px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        /* প্রধান হেডলাইন */
+        .headline {
+            color: #0d6efd;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            font-weight: bold;
+            animation: pulse 1.5s infinite; /* হেডলাইনকে আকর্ষণীয় করে */
+        }
+
+        /* সাব-হেডলাইন */
+        .sub-headline {
+            color: #28a745;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* আইফোন বা পুরস্কারের ছবি */
+        .prize-image {
+            width: 80%;
+            max-width: 300px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* জরুরী অবস্থার কাউন্টডাউন */
+        .timer-box {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        /* বাটন স্টাইল */
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 15px 10px;
+            background-color: #ffc107; /* উজ্জ্বল সোনালী রং */
+            color: #000000;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            background-color: #e0a800;
+        }
+
+        /* অ্যানিমেশন */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* ফেইক কমেন্ট সেকশন */
+        .comments-section {
+            text-align: left;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .comment {
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .comment-user {
+            font-weight: bold;
+            color: #3b5998;
+        }
+        .comment-text {
+            font-size: 0.9em;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="headline">
+            🎉 CONGRATULATIONS, Filipino User! 🎉
+        </h1>
+        
+        <p class="sub-headline">
+            You have been selected as today's lucky 10,000th visitor!
+            You have a chance to win a **Brand New iPhone 15 Pro Max**!
+        </p>
+
+        <div class="timer-box" id="timer">
+            Offer Expires In: 05:00
+        </div>
+
+        <img src="https://i.postimg.cc/sgr19zSj/Screenshot-20251125-193211.jpg" alt="New iPhone 15 Pro Max" class="prize-image">
+
+        <p style="font-size: 1.1em; color: #333;">
+            **Hurry!** To claim your prize, click the button below and follow the simple steps. This prize is only reserved for you for **5 minutes**.
+        </p>
+
+        <a href="https://data527.click/b0f488ac2076d1e0bf2b/a1700cc5bc/?placementName=default" class="cta-button">
+            CLAIM YOUR FREE iPhone NOW!
+        </a>
+
+        <div class="comments-section">
+            <h3 style="color: #0d6efd;">Recent Winners:</h3>
+            
+            <div class="comment">
+                <span class="comment-user">Juan Dela Cruz (Manila)</span>:
+                <p class="comment-text">I can't believe I actually won! Thank you for the Samsung TV!</p>
+            </div>
+            
+            <div class="comment">
+                <span class="comment-user">Maria Santos (Cebu)</span>:
+                <p class="comment-text">I won P5000 cash! It was so easy. Salamat!</p>
+            </div>
+            
+            <div class="comment">
+                <span class="comment-user">Lito Perez (Davao)</span>:
+                <p class="comment-text">Got my gift card today. Highly recommend trying this!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // জাভাস্ক্রিপ্ট কোড: কাউন্টডাউন টাইমার
+        var initialTime = 5 * 60; // ৫ মিনিট (সেকেন্ডে)
+        var timerDisplay = document.getElementById('timer');
+
+        function startTimer(duration, display) {
+            var timer = duration, minutes, seconds;
+            var countdownInterval = setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = "Offer Expires In: " + minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    clearInterval(countdownInterval);
+                    display.textContent = "Time Expired. Try Again Tomorrow!";
+                    // সময় শেষ হয়ে গেলে বাটনটিকে চাইলে অকার্যকর করে দেওয়া যেতে পারে
+                    document.querySelector('.cta-button').style.pointerEvents = 'none';
+                    document.querySelector('.cta-button').style.opacity = '0.5';
+                }
+            }, 1000);
+        }
+
+        // পেজ লোড হওয়ার সাথে সাথে টাইমার শুরু
+        window.onload = function () {
+            startTimer(initialTime, timerDisplay);
+        };
+    </script>
+</body>
+</html>
